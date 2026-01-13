@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A digital tribute by Ace">
+    <title>For Kismish ✨</title>
+    <!-- Tailwind CSS for modern, responsive design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            transition: background 0.8s cubic-bezier(0.4, 0, 0.2, 1), color 0.8s ease; 
+            -webkit-tap-highlight-color: transparent;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Animated Aesthetic Blobs - Romantic Palette */
+        .blob {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            filter: blur(90px);
+            z-index: 0;
+            opacity: 0.5;
+            border-radius: 50%;
+            transition: all 1.5s ease;
+            pointer-events: none;
+        }
+        
+        .blob-1 {
+            top: -100px;
+            left: -50px;
+            background: #ffe4e6; /* rose-100 */
+            animation: drift 25s infinite alternate;
+        }
+        
+        .blob-2 {
+            bottom: -50px;
+            right: -100px;
+            background: #fbcfe8; /* pink-200 */
+            animation: drift 30s infinite alternate-reverse;
+        }
+
+        .bg-night .blob-1 { background: #701a75; opacity: 0.3; } /* fuchsia-900 */
+        .bg-night .blob-2 { background: #4c1d95; opacity: 0.3; } /* purple-900 */
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            50% { transform: translate(100px, 50px) scale(1.1) rotate(10deg); }
+            100% { transform: translate(-50px, 150px) scale(1) rotate(-10deg); }
+        }
+
+        /* Floating Particles (Hearts/Stars) */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            animation: rise 10s linear infinite;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(110vh) scale(0); opacity: 0; }
+            20% { opacity: 0.4; }
+            80% { opacity: 0.4; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        /* Float animation with variety in direction */
+        @keyframes float-up-varied {
+            0% { transform: translate(-50%, 0) scale(0.5); opacity: 0; }
+            20% { opacity: 1; transform: translate(calc(-50% + var(--x-offset)), -30px) scale(1.1); }
+            100% { transform: translate(calc(-50% + (var(--x-offset) * 2)), -180px) scale(0.8); opacity: 0; }
+        }
+        .animate-float-burst { animation: float-up-varied 2.5s ease-out forwards; }
+        
+        .heart-beat { animation: heartbeat 0.6s ease-in-out; }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Themes */
+        .bg-day { background-color: #fff1f2; color: #881337; }
+        .bg-night { background-color: #0f0714; color: #fdf2f8; }
+        
+        .card-day { 
+            background: rgba(255, 255, 255, 0.5); 
+            border: 1px solid rgba(255, 255, 255, 0.7); 
+            backdrop-filter: blur(20px); 
+            box-shadow: 0 20px 40px -15px rgba(251, 113, 133, 0.2);
+            color: #1f2937; 
+        }
+        .card-night { 
+            background: rgba(30, 15, 40, 0.4); 
+            border: 1px solid rgba(255, 255, 255, 0.08); 
+            backdrop-filter: blur(20px); 
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+            color: #f3f4f6; 
+        }
+
+        .glow-button { 
+            box-shadow: 0 10px 30px -10px rgba(244, 63, 94, 0.5); 
+        }
+        .glow-button:active { transform: scale(0.95); }
+
+        ::-webkit-scrollbar { width: 0px; background: transparent; }
+    </style>
+</head>
+<body id="mainBody" class="bg-day pb-40">
+
+    <!-- Romantic Background Elements -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div id="particleContainer"></div>
+
+    <!-- Theme Toggle -->
+    <div class="fixed top-6 right-6 z-50">
+        <button id="themeToggle" class="p-3 rounded-2xl shadow-xl bg-white/40 backdrop-blur-md text-rose-500 border border-white/50 transition-all duration-500 active:rotate-180">
+            <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <svg id="moonIcon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-md mx-auto px-6 space-y-10 relative z-10 pt-16">
+        
+        <div class="text-center space-y-2">
+            <div class="text-6xl mb-6 drop-shadow-lg">✨</div>
+            <h1 id="heroTitle" class="text-4xl font-extrabold tracking-tight text-rose-600 transition-colors duration-500 drop-shadow-sm">Adoring Kismish</h1>
+            <p id="heroSub" class="text-[10px] font-bold tracking-[0.4em] uppercase opacity-40">A Digital Tribute by Ace</p>
+        </div>
+
+        <!-- Poem Card -->
+        <div id="poemCard" class="card-day p-8 rounded-[2.5rem] transition-all duration-500">
+            <h2 class="text-[10px] uppercase tracking-[0.2em] font-black mb-8 opacity-30 flex items-center gap-3">
+                <span>Verses</span>
+                <div class="h-[1px] flex-grow bg-current opacity-10"></div>
+            </h2>
+            <div id="poemDisplay" class="min-h-[140px] text-lg font-medium italic leading-relaxed text-center flex items-center justify-center transition-opacity duration-300">
+                Kismish, a name like a sweet refrain,<br>
+                Bringing the sun and softening the rain.<br>
+                In every sparkle and every smile,<br>
+                You make the world better for a while.
+            </div>
+            <button onclick="nextPoem()" class="mt-8 w-full bg-rose-500 text-white font-black text-xs uppercase tracking-widest py-5 rounded-2xl shadow-lg hover:bg-rose-600 transition-all active:scale-95">
+                Next Verse
+            </button>
+        </div>
+
+        <!-- Visual Art Card -->
+        <div id="imageCard" class="card-day p-8 rounded-[2.5rem] text-center transition-all duration-500">
+            <div class="aspect-square mb-6 bg-white/30 rounded-3xl flex flex-col items-center justify-center border border-white/40 relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-rose-200/30 to-transparent"></div>
+                <svg class="text-rose-400 mb-4 relative z-10" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+                <p class="text-rose-600 font-bold italic text-2xl relative z-10">"You are the art."</p>
+            </div>
+            <p class="text-[10px] opacity-40 uppercase tracking-widest font-black">Infinite Essence</p>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center pt-8 opacity-20 hover:opacity-40 transition-opacity">
+            <p class="text-[9px] uppercase tracking-[0.5em] font-black">Refined by Ace • 2026</p>
+        </div>
+    </div>
+
+    <!-- Adoration Button -->
+    <div class="fixed bottom-10 left-1/2 -translate-x-1/2 z-50 w-full max-w-[320px] px-6">
+        <button id="heartBtn" class="w-full bg-white/80 backdrop-blur-xl px-6 py-5 rounded-[2rem] shadow-2xl active:scale-95 transition-all border border-white/50 flex items-center justify-center gap-3 glow-button">
+            <svg id="heartIcon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="#f43f5e"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            <span class="font-black text-rose-600 text-[10px] tracking-[0.18em] uppercase">Tap to adore Kismish’s Spirit</span>
+        </button>
+    </div>
+
+    <script>
+        // Particle System for Romance
+        function initParticles() {
+            const container = document.getElementById('particleContainer');
+            const icons = ['❤', '✨', '🌸', '❤'];
+            for (let i = 0; i < 15; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.innerText = icons[Math.floor(Math.random() * icons.length)];
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.animationDelay = Math.random() * 10 + 's';
+                p.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                container.appendChild(p);
+            }
+        }
+        initParticles();
+
+        let isNight = false;
+        const poems = [
+            "Kismish, a name like a sweet refrain,<br>Bringing the sun and softening the rain.<br>In every sparkle and every smile,<br>You make the world better for a while.",
+            "Sweeter than words could ever say,<br>You brighten up the darkest day.<br>A touch of magic, a soul so rare,<br>Kismish, you're beyond compare.",
+            "Like a star that found its way to earth,<br>We can't measure what your heart is worth.<br>With every laugh and gentle grace,<br>You make this world a beautiful place.",
+            "In the quiet moments, in the light of the day,<br>There’s a charm about you that won't fade away.<br>Kismish, you carry a glow of your own,<br>The loveliest spirit I've ever known."
+        ];
+        let poemIndex = 0;
+
+        function nextPoem() {
+            const display = document.getElementById('poemDisplay');
+            display.style.opacity = 0;
+            setTimeout(() => {
+                poemIndex = (poemIndex + 1) % poems.length;
+                display.innerHTML = poems[poemIndex];
+                display.style.opacity = 1;
+            }, 300);
+        }
+
+        const themeToggle = document.getElementById('themeToggle');
+        const mainBody = document.getElementById('mainBody');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+        const heroTitle = document.getElementById('heroTitle');
+        const poemCard = document.getElementById('poemCard');
+        const imageCard = document.getElementById('imageCard');
+
+        themeToggle.addEventListener('click', () => {
+            isNight = !isNight;
+            if (isNight) {
+                mainBody.className = 'bg-night pb-40';
+                themeToggle.className = 'p-3 rounded-2xl shadow-xl bg-purple-900/40 text-rose-300 border border-purple-500/30 transition-all active:rotate-180';
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+                heroTitle.classList.replace('text-rose-600', 'text-rose-300');
+                poemCard.className = 'card-night p-8 rounded-[2.5rem] transition-all duration-500';
+                imageCard.className = 'card-night p-8 rounded-[2.5rem] text-center transition-all duration-500';
+            } else {
+                mainBody.className = 'bg-day pb-40';
+                themeToggle.className = 'p-3 rounded-2xl shadow-xl bg-white/40 text-rose-500 border border-white/50 transition-all active:rotate-180';
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+                heroTitle.classList.replace('text-rose-300', 'text-rose-600');
+                poemCard.className = 'card-day p-8 rounded-[2.5rem] transition-all duration-500';
+                imageCard.className = 'card-day p-8 rounded-[2.5rem] text-center transition-all duration-500';
+            }
+        });
+
+        const phrases = [
+            "Pure Magic", "High Altitudes", "Simply Radiant", "Infinite Grace", "Stay Gold", 
+            "Luminous", "One of One", "Heavenly Glow", "Pure Essence", "Stellar Spirit", 
+            "Rare Gem", "Ethereal", "Unmatched", "Heart of Gold", "Golden Hour", "Beloved Spirit"
+        ];
+
+        function createFloatingText() {
+            const btn = document.getElementById('heartBtn');
+            const phrase = phrases[Math.floor(Math.random() * phrases.length)];
+            const xOffset = (Math.random() * 120 - 60) + 'px'; 
+            
+            const m = document.createElement('div');
+            m.innerText = phrase;
+            m.style.setProperty('--x-offset', xOffset);
+            m.className = `fixed z-[60] animate-float-burst px-5 py-2 rounded-xl shadow-lg font-black text-[9px] uppercase tracking-[0.2em] ${isNight ? 'bg-rose-700' : 'bg-rose-500'} text-white pointer-events-none`;
+            
+            const rect = btn.getBoundingClientRect();
+            m.style.left = (rect.left + rect.width / 2) + 'px';
+            m.style.top = (rect.top - 10) + 'px';
+            
+            document.body.appendChild(m);
+            setTimeout(() => m.remove(), 2500);
+        }
+
+        document.getElementById('heartBtn').addEventListener('click', () => {
+            const btn = document.getElementById('heartBtn');
+            btn.classList.add('heart-beat');
+            setTimeout(() => btn.classList.remove('heart-beat'), 600);
+
+            for(let i = 0; i < 4; i++) {
+                setTimeout(() => createFloatingText(), i * 80);
+            }
+        });
+    </script>
+</body>
+</html>
